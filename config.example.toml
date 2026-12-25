@@ -1,0 +1,53 @@
+# FM Node Dash: skopiuj do /etc/fmnode-dash/config.toml. Kazde pole jest opcjonalne.
+
+listen = ":80"                            # np. ":8080", gdy port 80 zajmuje Apache
+
+[plugins]
+# Skad brac dane. Puste = wtyczki wbudowane: svxlink i API reflektora (sekcje nizej).
+# Zewnetrzna wtyczka to osobny program: pelna sciezka i argumenty, np. ["/usr/local/lib/fmnode-dash/plugin-demo"].
+# Dziala z prawami dashboardu, wiec plik ma nalezec do roota.
+node = []
+reflector = []
+
+[svxlink]
+config = "/etc/svxlink/svxlink.conf"      # tylko odczyt
+log = "/var/log/svxlink"
+process = "svxlink"
+
+[radio]
+# Port modulu SA818, np. "/dev/ttyS2". Puste = port z /opt/sa818/sa818.json (stary dashboard), a bez tego pliku i na IP TRX nie ma zakladki.
+# "off" = zakladka ukryta.
+port = ""
+
+[reflector]
+# Adres /status reflektora (JSON). Puste = pole API z svxlink.conf, a dla reflector.fm-poland.pl jego publiczne API.
+# To tylko opis nodow (miejsce, rodzaj, grupy), co 10 minut. "off" = sam log.
+status_url = ""
+# Nazwy grup: JSON {"260": "nazwa"} albo stara lista tgdb. Puste = pole TG_URI z svxlink.conf.
+talkgroups_url = "https://www.fm-poland.pl/files/tgdb.json"
+# O tej godzinie (czas noda) reflektor ma planowy restart. Rozlaczenie do 5 minut od niej i nie dluzsze niz 5 minut
+# nie liczy sie jako problem. Puste = brak takiego okna.
+service = "03:15"
+
+[photos]
+# Zdjecie rozmowcy na Dashboardzie, na koncie wlasciciela noda. Puste = wylaczone.
+# "hamqth" = darmowe konto na hamqth.com; key to klucz API (Modify profile, Account & privacy, Apps and API keys).
+# "qrz"    = QRZ.com z platnym abonamentem XML; user i password jak na stronie. Klucz do Logbooka tu nie dziala.
+#            Zdjecia z QRZ widac dopiero po zalogowaniu do dashboardu.
+source = ""
+key = ""
+user = ""
+password = ""
+
+[news]
+# Aktualnosci na Dashboardzie (WordPress REST API). Pobierane tylko, gdy FMNET to FM Poland. Puste = wylaczone.
+url = "https://fm-poland.pl/wp-json/wp/v2/posts?per_page=8&_fields=date,link,title"
+
+[medals]
+# Medale osob, ktore wspieraja FM Poland. Pobierane tylko, gdy FMNET to FM Poland. Puste = wylaczone.
+url = "https://dashboard.fm-poland.pl/medale.json"
+
+[control]
+# Haslo wlacza sterowanie (wybor grupy, DTMF) i podglad logu. Co najmniej 8 znakow. Puste = tylko podglad stanu.
+password = ""
+dtmf_pty = ""                             # puste = DTMF_CTRL_PTY z svxlink.conf

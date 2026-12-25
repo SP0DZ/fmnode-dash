@@ -1,0 +1,26 @@
+[Unit]
+Description=FM Node Dash
+After=network-online.target svxlink.service
+Wants=network-online.target
+
+[Service]
+# Ten sam uzytkownik co svxlink: pisze do DTMF_CTRL_PTY i do /etc/svxlink.
+User=svxlink
+Group=svxlink
+ExecStart=/usr/local/bin/fmnode-dash -config /etc/fmnode-dash/config.toml
+Restart=always
+RestartSec=5
+MemoryMax=128M
+StateDirectory=fmnode-dash
+StateDirectoryMode=0700
+ProtectSystem=strict
+# Dwa ostatnie katalogi sa dla "alsactl store": ograniczenie obejmuje takze polecenia przez sudo.
+ReadWritePaths=-/etc/svxlink -/etc/fmnode-dash -/var/lib/alsa -/var/lock
+ProtectHome=true
+# PrivateTmp musi zostac wylaczone: PTY svxlinka leza w /tmp.
+PrivateTmp=false
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+# Bez NoNewPrivileges i CapabilityBoundingSet: sudo (fmnode-dash.sudoers) by nie dzialalo.
+
+[Install]
+WantedBy=multi-user.target

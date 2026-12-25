@@ -1,0 +1,2 @@
+# /etc/sudoers.d/fmnode-dash (0440 root:root): jedyne polecenia roota dla dashboardu
+svxlink ALL=(root) NOPASSWD: /usr/bin/systemctl restart svxlink.service, /usr/bin/systemctl restart oled.service, /usr/bin/systemctl restart oled2svx.service, /usr/bin/systemctl --no-block reboot, /usr/bin/systemctl --no-block poweroff, /usr/sbin/alsactl store
