@@ -55,10 +55,14 @@ sudo sh install.sh uninstall  # usuwa program; pyta o konfigurację / removes th
 
 ## Demo
 
-```sh
-./fmnode-dash-linux-amd64 -demo      # albo wersja dla Twojego systemu / or your build
-```
+Chcesz tylko zobaczyć, jak wygląda? / Just want to see it?
+
+- **Windows:** pobierz `fmnode-dash-windows-amd64.exe` z [wydań](https://github.com/SP0DZ/fmnode-dash/releases/latest) i uruchom dwuklikiem — sam włączy tryb demo. / download the Windows `.exe` and double-click it; it starts in demo mode.
+- **Linux:** `./fmnode-dash-linux-amd64 -demo` (albo wersja dla Twojego systemu / or your build).
+
 Otwórz / open `http://localhost:8080`, hasło / password `demodemo`. Dane są zmyślone / the data is made up.
+
+> Binarka Windows służy **tylko** do podglądu demo — prawdziwy node svxlink działa na Linuksie. / The Windows binary is **demo only**; a real svxlink node runs on Linux.
 
 ## Licencja / License
 
