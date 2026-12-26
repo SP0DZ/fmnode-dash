@@ -59,7 +59,7 @@ password = ""
 # Skad mozna sie zalogowac i sterowac: "public" = takze z internetu (adres noda i strona logowania), "local" = tylko z sieci lokalnej
 # (i przez Tailscale). Goscie ogladaja node pod adresem /public, bez hasla.
 login = "public"
-# Nazwa strony logowania, np. "shack" = http://adres-noda/shack. Puste = login. Nigdzie jej nie pokazujemy, wiec ja zapamietaj;
-# w sieci lokalnej adres noda sam na nia prowadzi.
+# Nazwa strony logowania, np. "shack" = http://adres-noda/shack. Puste = login. Nigdzie jej nie pokazujemy, wiec ja zapamietaj:
+# sam adres noda, takze w sieci lokalnej, pokazuje niezalogowanym tylko podglad.
 login_path = ""
 dtmf_pty = ""                             # puste = DTMF_CTRL_PTY z svxlink.conf

@@ -59,7 +59,7 @@ Inny port / a different port: `sudo FMNODE_PORT=8080 sh install.sh`
 
 **PL:**
 - `http://adres-noda/public` to podgląd dla każdego, bez hasła i bez sterowania. Ten link możesz rozdawać.
-- Adres noda otwarty w sieci lokalnej prowadzi na stronę logowania, a otwarty z internetu na `/public`.
+- Sam adres noda też pokazuje niezalogowanym ten podgląd. Logujesz się pod `http://adres-noda/login`; strona nigdzie nie podaje tego adresu, więc dodaj go do zakładek.
 - Problemy, Ustawienia i Log widać dopiero po zalogowaniu.
 - W Ustawieniach, w zakładce Dashboard, wybierasz, skąd można się logować: z każdego miejsca albo tylko
   z sieci lokalnej (Tailscale też się liczy). Możesz też zmienić adres strony logowania, np. na `/shack`.
@@ -68,7 +68,7 @@ Inny port / a different port: `sudo FMNODE_PORT=8080 sh install.sh`
 
 **EN:**
 - `http://node-address/public` is a view for everyone, with no password and no controls. This is the link to share.
-- The node address opened on the local network leads to the sign-in page; opened from the internet it leads to `/public`.
+- The node address alone also shows this view until you sign in. Sign in at `http://node-address/login`; the page never shows this address, so bookmark it.
 - Problems, Settings and Log are visible only after signing in.
 - In Settings, on the Dashboard tab, you choose where signing in is allowed from: anywhere, or only the local
   network (Tailscale counts too). You can also change the sign-in address, e.g. to `/shack`.
@@ -89,7 +89,7 @@ Chcesz tylko zobaczyć, jak wygląda? / Just want to see it?
 - **Windows:** pobierz `fmnode-dash-windows-amd64.exe` z [wydań](https://github.com/SP0DZ/fmnode-dash/releases/latest) i uruchom dwuklikiem — sam włączy tryb demo. / download the Windows `.exe` and double-click it; it starts in demo mode.
 - **Linux:** `./fmnode-dash-linux-amd64 -demo` (albo wersja dla Twojego systemu / or your build).
 
-Otwórz / open `http://localhost:8080`, hasło / password `demodemo`, albo wejdź w „Podgląd bez logowania” / or choose “View without signing in”. Dane są zmyślone / the data is made up.
+Podgląd dla gości / guest view: `http://localhost:8080`. Logowanie / sign-in: `http://localhost:8080/login`, hasło / password `demodemo`. Dane są zmyślone / the data is made up.
 
 > Binarka Windows służy **tylko** do podglądu demo — prawdziwy node svxlink działa na Linuksie. / The Windows binary is **demo only**; a real svxlink node runs on Linux.
 
