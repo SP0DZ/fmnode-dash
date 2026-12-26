@@ -19,6 +19,11 @@ process = "svxlink"
 # "off" = zakladka ukryta.
 port = ""
 
+[oled]
+# Maly wyswietlacz OLED 128x64 (SSD1306, I2C, adres 0x3C) przy nodzie, np. "/dev/i2c-1". Puste = brak wyswietlacza.
+# Uzytkownik svxlink musi nalezec do grupy i2c, a stara usluga oled.service musi byc wylaczona.
+port = ""
+
 [reflector]
 # Adres /status reflektora (JSON). Puste = pole API z svxlink.conf, a dla reflector.fm-poland.pl jego publiczne API.
 # To tylko opis nodow (miejsce, rodzaj, grupy), co 10 minut. "off" = sam log.

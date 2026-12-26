@@ -60,6 +60,9 @@ want="$(awk -v f="fmnode-dash-$A" '$2=="*"f||$2==f{print $1}' "$tmp/SHA256SUMS")
 [ -n "$want" ] || die "brak sumy dla $A w SHA256SUMS"
 [ "$sum" = "$want" ] || die "suma SHA-256 sie nie zgadza - pobranie odrzucone"
 
+# Wyswietlacz OLED na I2C (ustawienie [oled]) wymaga grupy i2c.
+if getent group i2c >/dev/null 2>&1; then usermod -aG i2c svxlink || true; fi
+
 # Aktualizacja: binarka i konfiguracja juz sa -> podmien program, nie ruszaj ustawien.
 if [ "$CMD" = update ] || { [ -e "$BIN" ] && [ -e "$CFGDIR/config.toml" ]; }; then
   install -m 755 "$tmp/fmnode-dash" "$BIN"
@@ -73,7 +76,7 @@ for f in fmnode-dash.service fmnode-dash.sudoers config.example.toml; do fetch "
 
 if command -v ss >/dev/null 2>&1 && ss -ltn 2>/dev/null | grep -q ":$PORT "; then
   say "Uwaga: cos juz nasluchuje na porcie $PORT (moze stary dashboard albo Apache)."
-  ask "Instalowac mimo to na porcie $PORT?" || die "Przerwano. Wybierz inny port: FMNODE_PORT=8080 sudo sh install.sh"
+  ask "Instalowac mimo to na porcie $PORT?" || die "Przerwano. Wybierz inny port: sudo FMNODE_PORT=8080 sh install.sh"
 fi
 
 install -m 755 "$tmp/fmnode-dash" "$BIN"
