@@ -40,7 +40,8 @@ user = ""
 password = ""
 
 [news]
-# Aktualnosci na Dashboardzie (WordPress REST API). Pobierane tylko, gdy FMNET to FM Poland. Puste = wylaczone.
+# Aktualnosci na Dashboardzie: adres portalu Twojej sieci albo jego kanalu (RSS, Atom, WordPress REST API). Puste = wylaczone.
+# Ponizszy adres FM Poland dziala tylko, gdy FMNET to FM Poland; kazdy inny dziala zawsze.
 url = "https://fm-poland.pl/wp-json/wp/v2/posts?per_page=8&_fields=date,link,title"
 
 [medals]
