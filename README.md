@@ -8,18 +8,25 @@ _Dashboard for an FM (svxlink) node — a single Go program, no Apache, PHP or n
 ## Co to jest / What it is
 
 **PL:** Lekki panel noda radiowego opartego na svxlinku. Pokazuje, kto nadaje i na jakiej
-grupie, statystyki, stan reflektora i sieci, a po zalogowaniu pozwala wybierać grupy,
-sterować nodem i zmieniać ustawienia — wszystko ze strony, bez SSH. Responsywny, działa
+grupie, statystyki i stan reflektora, a po zalogowaniu pozwala wybierać grupy, sterować
+nodem, sprawdzać problemy z łączem i zmieniać ustawienia — wszystko ze strony, bez SSH. Responsywny, działa
 na telefonie i dużym ekranie. Cztery języki: polski, angielski, niemiecki, szwedzki.
 
 **EN:** A lightweight dashboard for an svxlink-based radio node. It shows who is transmitting
-and on which talkgroup, statistics, reflector and network status, and — once you sign in —
-lets you pick groups, control the node and change settings, all from the page, without SSH.
+and on which talkgroup, statistics and reflector status, and — once you sign in — lets you
+pick groups, control the node, check connection problems and change settings, all from the page, without SSH.
 Responsive, works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
 
 | Grupy / Groups | Statystyki / Statistics |
 |---|---|
 | ![Grupy](docs/groups.png) | ![Statystyki](docs/stats.png) |
+
+| Problemy z łączem / Connection problems |
+|---|
+| ![Problemy](docs/problems.png) |
+
+**Pełny opis i zrzuty wszystkich ekranów: [wiki](https://github.com/SP0DZ/fmnode-dash/wiki).**
+_Full guide with screenshots of every screen: [wiki](https://github.com/SP0DZ/fmnode-dash/wiki/Home-EN)._
 
 ## Wymagania / Requirements
 
@@ -46,6 +53,26 @@ address and password. The **Quick start** on the Help screen takes it from there
 
 Inny port / a different port: `FMNODE_PORT=8080 sudo sh install.sh`
 
+## Podgląd dla gości i logowanie / Guest view and sign-in
+
+**PL:**
+- `http://adres-noda/public` to podgląd dla każdego, bez hasła i bez sterowania. Ten link możesz rozdawać.
+- Adres noda otwarty w sieci lokalnej prowadzi na stronę logowania, a otwarty z internetu na `/public`.
+- Problemy, Ustawienia i Log widać dopiero po zalogowaniu.
+- W Ustawieniach, w zakładce Dashboard, wybierasz, skąd można się logować: z każdego miejsca albo tylko
+  z sieci lokalnej (Tailscale też się liczy). Możesz też zmienić adres strony logowania, np. na `/shack`.
+- Strona działa po HTTP, bez szyfrowania. Jeśli node jest widoczny z internetu, ustaw logowanie tylko
+  z sieci lokalnej, a z daleka łącz się przez Tailscale.
+
+**EN:**
+- `http://node-address/public` is a view for everyone, with no password and no controls. This is the link to share.
+- The node address opened on the local network leads to the sign-in page; opened from the internet it leads to `/public`.
+- Problems, Settings and Log are visible only after signing in.
+- In Settings, on the Dashboard tab, you choose where signing in is allowed from: anywhere, or only the local
+  network (Tailscale counts too). You can also change the sign-in address, e.g. to `/shack`.
+- The page uses plain HTTP, without encryption. If your node is reachable from the internet, allow sign-in only
+  from the local network and use Tailscale when you are away.
+
 ## Aktualizacja i odinstalowanie / Update and uninstall
 
 ```sh
@@ -60,7 +87,7 @@ Chcesz tylko zobaczyć, jak wygląda? / Just want to see it?
 - **Windows:** pobierz `fmnode-dash-windows-amd64.exe` z [wydań](https://github.com/SP0DZ/fmnode-dash/releases/latest) i uruchom dwuklikiem — sam włączy tryb demo. / download the Windows `.exe` and double-click it; it starts in demo mode.
 - **Linux:** `./fmnode-dash-linux-amd64 -demo` (albo wersja dla Twojego systemu / or your build).
 
-Otwórz / open `http://localhost:8080`, hasło / password `demodemo`. Dane są zmyślone / the data is made up.
+Otwórz / open `http://localhost:8080`, hasło / password `demodemo`, albo wejdź w „Podgląd bez logowania” / or choose “View without signing in”. Dane są zmyślone / the data is made up.
 
 > Binarka Windows służy **tylko** do podglądu demo — prawdziwy node svxlink działa na Linuksie. / The Windows binary is **demo only**; a real svxlink node runs on Linux.
 
