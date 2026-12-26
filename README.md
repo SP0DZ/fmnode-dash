@@ -10,14 +10,14 @@ _Dashboard for an FM (svxlink) node — a single Go program, no Apache, PHP or n
 **PL:** Lekki panel noda radiowego opartego na svxlinku. Pokazuje, kto nadaje i na jakiej
 grupie, statystyki i stan reflektora, a po zalogowaniu pozwala wybierać grupy, sterować
 nodem, sprawdzać problemy z łączem i zmieniać ustawienia — wszystko ze strony, bez SSH. Panel aktualności bierze wiadomości
-z portalu Twojej sieci. Potrafi też obsłużyć mały wyświetlacz OLED przy nodzie (SSD1306). Responsywny, działa
+z portalu Twojej sieci. Potrafi też obsłużyć mały wyświetlacz OLED przy nodzie (SSD1306), a położenie noda wskazujesz na mapie. Responsywny, działa
 na telefonie i dużym ekranie. Cztery języki: polski, angielski, niemiecki, szwedzki.
 
 **EN:** A lightweight dashboard for an svxlink-based radio node. It shows who is transmitting
 and on which talkgroup, statistics and reflector status, and — once you sign in — lets you
 pick groups, control the node, check connection problems and change settings, all from the page, without SSH.
 The news panel shows posts from the website
-of your network. It can also drive a small OLED display on the node (SSD1306). Responsive, works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
+of your network. It can also drive a small OLED display on the node (SSD1306), and you set the position of the node on a map. Responsive, works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
 
 | Grupy / Groups | Statystyki / Statistics |
 |---|---|
